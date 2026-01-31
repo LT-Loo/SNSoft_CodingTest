@@ -1,0 +1,79 @@
+<html>
+    <head>
+        <meta charset = "UTF-8">
+        <title>Poll System | Admin</title>
+    </head>
+
+    <body>
+        <!-- Exit Button -->
+        <button type = "button" id = "exit-btn">Exit</button>
+
+        <h3>Role: Admin</h3>
+        <p>***Note that your data will not be saved when you refresh or leave this page.***</p>
+        
+        <!-- Button to open new poll form -->
+        <button type = "button" id = "create-poll-btn">Create New Poll</button>
+
+        <!-- New Poll Form -->
+        <div id = "create-poll" hidden>
+            <form id = "poll-form">
+                <!-- Question Input -->
+                <h3>Question: </h3>
+                <input type = "text" name = "question" value = "" required>
+                
+                <!-- Option Inputs -->
+                <h3>Options: </h3>
+                <p>At least 2 options required.</p>
+                <ol id = "option-list-form">
+                    <li><input type = "text" name = "options[]" value = "" required></li>
+                    <li><input type = "text" name = "options[]" value = "" required></li>                    
+                </ol>
+                <button type = "button" id = "add-option-btn">Add Option</button>
+                <br><br>
+                <!-- Publish Button -->
+                <button type = "submit">Publish Poll</button>
+            </form>
+            <!-- Close Form Button -->
+            <button type = "button" id = "close-poll-form">Close</button>
+        </div>
+        
+        <!-- Poll Status & Vote Count Section -->
+        <div id = "poll-content" hidden>
+            <hr>
+            <!-- Poll Status -->
+            <h3 id = "poll-status"></h3>
+
+            <!-- Question -->
+            <h3>Question: </h3>
+            <p id = "question"></p>
+            
+            <!-- Poll Result -->
+            <h3 id = "poll-result">Result: </h3>
+            <table id = "result-table">
+                <tr>
+                    <th>No.</th>
+                    <th>Option</th>
+                    <th>Votes</th>
+                </tr>
+            </table>
+            
+            <!-- End Poll Button -->
+            <button type = "button" id = "end-poll">End Poll</button>
+            <br><br>
+            <!-- Close Section Button -->
+            <button type = "button" id = "close-poll">Close</button>
+        </div>
+
+        <hr>
+
+        <div id = "poll-list-container">
+            <h2>Your Polls:</h2>
+            <ol id = "poll-list">
+                <p id = "no-poll-notice">No polls. Make one now!</p>
+            </ol>
+        </div>
+        
+        <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+        <script type = "module" src = "/admin.js" defer></script>
+    </body>
+</html>

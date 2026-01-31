@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <meta charset = "UTF-8">
+        <title>Poll System | User</title>
+    </head>
+
+    <body>
+        <!-- Exit Button -->
+        <button type = "button" id = "exit-btn">Exit</button>
+
+        <h3>Role: User</h3>
+        <p>***Note that your data will not be saved when you refresh or leave this page.***</p>
+
+        <!-- Active Poll List -->
+        <div id = "poll-list-container">
+            <h2>Active Poll List</h2>
+            <p>Select a poll to vote.</p>
+
+            <ol id = "poll-list"></ol>
+        </div>
+        
+        <!-- Current Viewing Poll -->
+        <div id = "current-poll" hidden>
+            <h2 id = "poll-title">Welcome! Place your vote now!</h2>
+
+            <!-- Question -->
+            <h3>Question:</h3>
+            <h5 id = "question"></h5>
+
+            <!-- Options -->
+            <h3 id = "option-list-title">Options:</h3>
+            <p id = "note">Note: You can choose more than one option.</p>
+
+            <!-- Voting Form -->
+            <form id = "voting-form">
+                <div id = "option-list"></div>
+                <button type = "submit">Vote</button>
+            </form>
+
+            <!-- Voting Result -->
+            <div id = "vote-result" hidden>
+                <table id = "result-table"></table>
+            </div>
+
+            <!-- Back Button to poll list -->
+            <button type = "button" id = "back-btn">Back</button>
+        </div>
+
+        <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+        <script type = "module" src = "./user.js"></script>
+    </body>
+</html>
+        
